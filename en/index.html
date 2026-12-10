@@ -28,7 +28,7 @@
   <img src="../icon.png" alt="SandboxSim icon">
   <div class="badge">Free 14-day trial · launch price</div>
   <h1>A clean macOS, in seconds</h1>
-  <p class="lead">SandboxSim starts an isolated macOS virtual machine from the system already installed on your Mac. There is no installer to download, a new machine starts at about 0.5 GB, and you delete it when you are done.</p>
+  <p class="lead">SandboxSim starts an isolated macOS virtual machine from the system already installed on your Mac. There is no installer to download, a new machine starts at about 0.5 GB, and you can keep it as long as you need or delete it when you are done.</p>
   <div class="actions">
     <a class="btn primary" href="https://github.com/linzj/sandboxsim-site/releases/latest/download/SandboxSim.dmg">Download the free trial</a>
     <a class="btn ghost" href="#pricing">Pricing</a>
@@ -46,8 +46,8 @@
     <div class="grid">
       <div class="card"><h3>No download</h3><p>SandboxSim uses the macOS on this Mac. The first time, it makes a template in about a minute; every new machine starts from it.</p></div>
       <div class="card"><h3>Small on disk</h3><p>System files are shared read-only with your Mac, so a new machine starts at about 0.5 GB and keeps only your changes.</p></div>
-      <div class="card"><h3>Follows your updates</h3><p>When your Mac updates macOS, each machine adapts to the new version before it starts, leaving your data alone. You can roll back.</p></div>
-      <div class="card"><h3>Shared folders</h3><p>Give a machine folders from your Mac, read-write or read-only. Changes on your Mac show up in the machine at once.</p></div>
+      <div class="card"><h3>Follows your updates</h3><p>When your Mac updates macOS, SandboxSim backs up each machine's disk before adapting it to the new version, leaving your data alone. You can roll back in settings.</p></div>
+      <div class="card"><h3>Shared folders</h3><p>Give a machine folders from your Mac, read-write or read-only. Changes show up at once, and extended attributes such as com.apple.quarantine carry over.</p></div>
       <div class="card"><h3>Clipboard and Touch ID</h3><p>The clipboard syncs both ways. When the machine asks for an administrator, approve with your Mac's Touch ID.</p></div>
       <div class="card"><h3>Ready to use</h3><p>Networking, accelerated graphics, keyboard and mouse, and input methods work out of the box. Set the CPU count, memory and resolution.</p></div>
     </div>
@@ -59,7 +59,7 @@
     <h2>What it is for</h2>
     <ul class="list">
       <li><strong>Trying software you do not trust</strong> without touching your Mac's files and settings.</li>
-      <li><strong>Testing on a fresh system:</strong> installers, first launch, permission prompts.</li>
+      <li><strong>Testing on a fresh system:</strong> installers, Gatekeeper and notarization prompts, first launch, and permissions, without your dev Mac's cached approvals.</li>
       <li><strong>Testing side by side</strong> with different accounts and settings.</li>
       <li><strong>A clean environment for a moment,</strong> deleted when you are done.</li>
     </ul>
@@ -133,12 +133,16 @@
       <p>After you pay, the order page and the confirmation email show your license key. In SandboxSim, choose SandboxSim › License…, paste the key and click Activate. Activation needs the internet; after that the app checks once a day and works offline for up to 7 days. A license activates on 2 Macs of your own; to move it, click Deactivate This Mac… on the old one.</p>
     </details>
     <details>
+      <summary>Do machines stay saved between sessions?</summary>
+      <p>Yes. Each machine stays saved in ~/Library/Application Support/SandboxSim with all of its apps, files and settings until you delete it. Making a new one is fast and small (about 0.5 GB), so you can keep one around as long as you want or delete it when you are done.</p>
+    </details>
+    <details>
       <summary>Does it change my Mac?</summary>
       <p>No. SandboxSim does not modify the system on your Mac and does not ask for an administrator password. Machines live in ~/Library/Application Support/SandboxSim; deleting a machine deletes its files.</p>
     </details>
     <details>
       <summary>Can a machine see my files?</summary>
-      <p>No, unless you share a folder with it in its settings. A shared folder can be read-only.</p>
+      <p>No, unless you share a folder with it in its settings. A shared folder can be read-only. Extended attributes (including com.apple.quarantine) are passed through, so you can test Gatekeeper and notarization prompts on builds dropped into a shared folder; if the folder is read-only, copy the app or DMG onto the machine's desktop first.</p>
     </details>
     <details>
       <summary>Can I sign in to iCloud in a machine?</summary>
@@ -150,7 +154,7 @@
     </details>
     <details>
       <summary>What happens when I update macOS?</summary>
-      <p>Before a machine first starts on the new version, SandboxSim adapts it, without touching your data inside; you can roll back in its settings. A new major macOS release may need an update of SandboxSim first.</p>
+      <p>A machine always runs your Mac's current macOS version. Before a machine first starts after a macOS update, SandboxSim backs up its disk and then adapts it to the new version, leaving your data inside untouched. Rollback in the machine's settings restores that pre-adaptation disk backup and pauses automatic adaptation for that machine, so you can retry after a SandboxSim update or recover your files. A new major macOS release may need an update of SandboxSim first.</p>
     </details>
     <details>
       <summary>Something went wrong. What now?</summary>
