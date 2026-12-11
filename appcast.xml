@@ -7,6 +7,28 @@
     <language>zh-cn</language>
     <!-- items, newest first -->
     <item>
+      <title>0.21</title>
+      <pubDate>Fri, 11 Dec 2026 15:21:21 +0000</pubDate>
+      <sparkle:version>21</sparkle:version>
+      <sparkle:shortVersionString>0.21</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h3>SandboxSim 0.21</h3>
+<ul>
+<li>新增命令行与 MCP 服务（<code>sandboxsim</code> / <code>sandboxsim mcp</code>）：支持由终端、IDE 或 AI Agent 自动创建、秒级 APFS 克隆、启停与删除虚拟机，挂载共享目录，并在虚拟机内执行命令（<code>exec</code>）与收发文件（<code>cp</code>）；可在“SandboxSim › 安装命令行与 MCP 工具…”一键安装或复制 MCP 配置。</li>
+<li>新增宿主机侧 Computer Use 与本地 VNC 控制通道：支持在后台无干扰地直接抓取虚拟机 GPU 画面（<code>screenshot</code>）并注入键鼠操作（<code>click</code> / <code>drag</code> / <code>scroll</code> / <code>key</code> / <code>type</code>），以及可选的仅限 <code>127.0.0.1</code> VNC 服务（默认启用密码验证）。</li>
+<li>新增“仅宿主机（isolated）”网络隔离模式与 MCP 宿主机策略限制（<code>--no-host-fs</code> / <code>--allowed-host-dir</code>），隔离模式下无外网且默认关闭剪贴板与 Touch ID 透传，同时仍支持宿主机控制通道。</li>
+<li>修复升级启动时因 <code>swift-nio-quic</code> 释放未完成帧导致的闪退问题。</li>
+</ul>
+<h3>SandboxSim 0.21 (English)</h3>
+<ul>
+<li>Added a unified CLI and stdio MCP server (<code>sandboxsim</code> / <code>sandboxsim mcp</code>) so terminals, IDEs, and AI coding agents can create, APFS-clone, start, stop, and delete VMs, attach shared folders, run commands inside the guest (<code>exec</code>), and transfer files (<code>cp</code>). Install or copy the MCP configuration from "SandboxSim › Install CLI &amp; MCP Tool…".</li>
+<li>Added host-side Computer Use and an opt-in <code>127.0.0.1</code>-only VNC bridge: capture the guest framebuffer directly (<code>screenshot</code>) and inject mouse/keyboard input (<code>click</code>, <code>drag</code>, <code>scroll</code>, <code>key</code>, <code>type</code>) without touching the host screen or cursor, with VNC password authentication enabled by default.</li>
+<li>Added a host-only (<code>isolated</code>) network mode and MCP host-isolation flags (<code>--no-host-fs</code> / <code>--allowed-host-dir</code>) that keep the guest offline with clipboard and Touch ID passthrough off by default while retaining host-side control.</li>
+<li>Fixed a launch-time crash in <code>swift-nio-quic</code> caused by unfinalized frames being released on QUIC connection teardown.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/linzj/sandboxsim-site/releases/download/v0.21/SandboxSim.dmg" sparkle:edSignature="k5XtkP6nxwrVmKSaZ0SetICEyGeX3Fq2Jy9cPDCYctyfTL1Cqe0+/rvJ975eu1D1SCqKY2VZaQTeOo0CvQ9tAA==" length="9370207" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>0.20</title>
       <pubDate>Tue, 10 Nov 2026 01:20:45 +0000</pubDate>
       <sparkle:version>20</sparkle:version>
