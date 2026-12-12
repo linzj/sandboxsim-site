@@ -7,6 +7,24 @@
     <language>zh-cn</language>
     <!-- items, newest first -->
     <item>
+      <title>0.22</title>
+      <pubDate>Sat, 12 Dec 2026 09:53:43 +0000</pubDate>
+      <sparkle:version>22</sparkle:version>
+      <sparkle:shortVersionString>0.22</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h3>SandboxSim 0.22</h3>
+<ul>
+<li>大幅降低模板与虚拟机磁盘占用：每台虚拟机可节省约 1.5–1.8 GB（基础模板约 269 MB，新建虚拟机约 1.1 GB；已有虚拟机升级刷新时也会自动回收原占用的空间）。</li>
+<li>修复首次启动登录桌面时偶现弹出“此电脑不能读取您插入的磁盘”提示的问题。</li>
+</ul>
+<h3>SandboxSim 0.22 (English)</h3>
+<ul>
+<li>Significantly reduced template and per-VM disk usage: saves about 1.5–1.8 GB per VM (~269 MB base template, ~1.1 GB fresh VM, with automatic space reclamation when existing VMs refresh).</li>
+<li>Fixed a spurious "The disk you attached was not readable by this computer" alert that could appear on first boot.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/linzj/sandboxsim-site/releases/download/v0.22/SandboxSim.dmg" sparkle:edSignature="EsUluUTBdWOXo2ooEctMtdlk1Gr3ILh2mwT2QwcUZmqP/ak/ujiPn3Vwnwpu5X5VUhc5GaWPevYlDea/KKHNDw==" length="9425757" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>0.21</title>
       <pubDate>Fri, 11 Dec 2026 15:21:21 +0000</pubDate>
       <sparkle:version>21</sparkle:version>
