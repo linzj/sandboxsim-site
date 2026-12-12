@@ -50,6 +50,9 @@
       <div class="card"><h3>共享文件夹</h3><p>把主机上的文件夹以读写或只读方式交给虚拟机，主机上的改动会即时出现，并透传 com.apple.quarantine 等扩展属性。</p></div>
       <div class="card"><h3>剪贴板与 Touch ID</h3><p>剪贴板在主机和虚拟机之间双向同步；虚拟机里需要管理员授权时，可以用主机的 Touch ID 确认。</p></div>
       <div class="card"><h3>开箱即用</h3><p>自带网络、图形加速、键盘鼠标和中文输入法；可以设置 CPU 核数、内存和分辨率。</p></div>
+      <div class="card"><h3>命令行与 MCP</h3><p>内置 sandboxsim 命令行与 stdio MCP 服务：可自动创建、秒级 APFS 克隆、启停与删除虚拟机，在虚拟机内执行命令（exec）与收发文件（cp），并支持 --json 输出，方便脚本和 AI 代理调用。</p></div>
+      <div class="card"><h3>Computer Use 与本地 VNC</h3><p>可在后台直接抓取虚拟机画面（screenshot）并注入键鼠操作（click、drag、scroll、key、type），不抢占主机屏幕与鼠标；也支持按需开启仅限 127.0.0.1 的本地 VNC（默认启用密码验证）。</p></div>
+      <div class="card"><h3>面向代理的隔离模式</h3><p>支持仅宿主机（isolated）网络模式：虚拟机无外网，且默认关闭剪贴板与 Touch ID 透传，同时保留宿主机控制通道；MCP 服务还可通过 --no-host-fs 或 --allowed-host-dir 限制宿主机目录访问。</p></div>
     </div>
   </div>
 </section>
@@ -60,6 +63,7 @@
     <ul class="list">
       <li><strong>试装来路不明的软件</strong>，不碰主机上的文件和设置。</li>
       <li><strong>在全新的系统里测试</strong>安装包、公证与 Gatekeeper 弹窗、首次启动流程和权限请求，不受开发机本地审批缓存影响。</li>
+      <li><strong>自动化测试与 AI 编程代理：</strong>通过命令行、CI 脚本或 MCP 代理操作干净或 APFS 克隆的虚拟机，配合隔离网络与后台画面/键鼠控制安全跑任务。</li>
       <li><strong>并行测试</strong>不同的账户和设置。</li>
       <li><strong>临时要一个干净的环境</strong>，用完直接删除。</li>
     </ul>
@@ -93,10 +97,11 @@
           <tr><th>价格</th><td class="us">¥98 首发价，一次买断</td><td>免费开源（Mac App Store 版 ¥68）</td><td>免费开源</td><td>¥498/年，或 ¥1128 买断（标准版）</td></tr>
           <tr><th>需要下载</th><td class="us">不用，直接使用这台 Mac 上的 macOS</td><td>macOS 恢复镜像，19–27 GB</td><td>macOS 恢复镜像，19–27 GB</td><td>macOS 恢复镜像，19–27 GB</td></tr>
           <tr><th>安装</th><td class="us">第一次生成模板约 1 分钟；之后每台约 20 秒到设置助理</td><td>完整安装一遍 macOS</td><td>完整安装一遍 macOS</td><td>完整安装一遍 macOS</td></tr>
-          <tr><th>新机器占用</th><td class="us">约 0.5 GB 起</td><td>一份完整的 macOS</td><td>一份完整的 macOS；复制出的机器是 APFS 克隆</td><td>一份完整的 macOS</td></tr>
+          <tr><th>新机器占用</th><td class="us">约 0.5 GB 起；支持通过命令行/MCP 秒级 APFS 克隆</td><td>一份完整的 macOS</td><td>一份完整的 macOS；复制出的机器是 APFS 克隆</td><td>一份完整的 macOS</td></tr>
           <tr><th>macOS 版本</th><td class="us">和这台 Mac 相同，随它一起更新</td><td>macOS 12 到本机的版本</td><td>macOS 12 及以上</td><td>macOS 12 及以上</td></tr>
           <tr><th>其他系统</th><td class="us">只能运行 macOS</td><td>Windows、Linux 等</td><td>部分 Arm Linux</td><td>Windows、Linux</td></tr>
           <tr><th>USB 设备</th><td class="us">暂不支持</td><td>主机和虚拟机都是 macOS 27 时支持</td><td>主机和虚拟机都是 macOS 27 时支持</td><td>支持（iPhone 和音频设备除外）</td></tr>
+          <tr><th>自动化与 MCP</th><td class="us">内置命令行（sandboxsim）、stdio MCP 服务、后台画面/键鼠控制与本地 VNC</td><td>提供 utmctl 命令行</td><td>提供 vbctl 命令行</td><td>prlctl 命令行（Pro 版）</td></tr>
         </tbody>
       </table>
     </div>
@@ -143,6 +148,10 @@
     <details>
       <summary>虚拟机能看到主机上的文件吗？</summary>
       <p>看不到，除非你在虚拟机的设置里共享了某个文件夹。共享时可以选择只读。共享文件夹会透传 com.apple.quarantine 等扩展属性，适合直接测试软件公证和 Gatekeeper 弹窗；如果共享文件夹设为只读，先把 App 或 DMG 拖到虚拟机桌面再打开即可。</p>
+    </details>
+    <details>
+      <summary>可以通过脚本、CI 或 AI 代理自动控制虚拟机吗？</summary>
+      <p>可以。在 App 菜单中选择“SandboxSim › 安装命令行与 MCP 工具…”即可安装 sandboxsim 命令行工具或复制 stdio MCP 配置。脚本和 AI 代理可以创建或秒级 APFS 克隆虚拟机、等待就绪、在虚拟机内执行命令（exec）、收发文件（cp）、后台截屏和发送键鼠操作，并可开启 isolated 隔离网络（无外网且默认关闭剪贴板与 Touch ID 透传）及宿主机目录限制（--no-host-fs / --allowed-host-dir）。受苹果 macOS 许可限制，最多同时运行 2 台虚拟机，关机保存的数量不限。</p>
     </details>
     <details>
       <summary>虚拟机里能登录 iCloud 吗？</summary>

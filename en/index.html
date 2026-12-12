@@ -50,6 +50,9 @@
       <div class="card"><h3>Shared folders</h3><p>Give a machine folders from your Mac, read-write or read-only. Changes show up at once, and extended attributes such as com.apple.quarantine carry over.</p></div>
       <div class="card"><h3>Clipboard and Touch ID</h3><p>The clipboard syncs both ways. When the machine asks for an administrator, approve with your Mac's Touch ID.</p></div>
       <div class="card"><h3>Ready to use</h3><p>Networking, accelerated graphics, keyboard and mouse, and input methods work out of the box. Set the CPU count, memory and resolution.</p></div>
+      <div class="card"><h3>CLI and MCP</h3><p>Use the sandboxsim CLI or built-in stdio MCP server to create, APFS-clone, start, stop and delete machines, run commands inside them (exec), and copy files (cp), with --json output for scripts and AI agents.</p></div>
+      <div class="card"><h3>Computer use and local VNC</h3><p>Capture a machine's screen (screenshot) and send mouse or keyboard input (click, drag, scroll, key, type) in the background without touching your host display or cursor, or enable a localhost-only VNC bridge with password authentication.</p></div>
+      <div class="card"><h3>Isolated mode for agents</h3><p>Run a machine in host-only (isolated) network mode so it stays offline with clipboard and Touch ID passthrough off by default while keeping host-side control, and restrict MCP file access with --no-host-fs or --allowed-host-dir.</p></div>
     </div>
   </div>
 </section>
@@ -60,6 +63,7 @@
     <ul class="list">
       <li><strong>Trying software you do not trust</strong> without touching your Mac's files and settings.</li>
       <li><strong>Testing on a fresh system:</strong> installers, Gatekeeper and notarization prompts, first launch, and permissions, without your dev Mac's cached approvals.</li>
+      <li><strong>Automated testing and AI coding agents:</strong> drive clean or APFS-cloned VMs from CI scripts, IDEs or MCP agents with isolated networking and background screen and input control.</li>
       <li><strong>Testing side by side</strong> with different accounts and settings.</li>
       <li><strong>A clean environment for a moment,</strong> deleted when you are done.</li>
     </ul>
@@ -93,10 +97,11 @@
           <tr><th>Price</th><td class="us">US$14 launch price, one-time</td><td>Free, open source ($9.99 on the Mac App Store)</td><td>Free, open source</td><td>$99.99 a year, or $219.99 one-time (Standard)</td></tr>
           <tr><th>Download</th><td class="us">None: it uses the macOS on your Mac</td><td>A macOS restore image, 19–27 GB</td><td>A macOS restore image, 19–27 GB</td><td>A macOS restore image, 19–27 GB</td></tr>
           <tr><th>Setup</th><td class="us">A template in about a minute, once; then Setup Assistant in about 20 seconds per machine</td><td>A full macOS installation</td><td>A full macOS installation</td><td>A full macOS installation</td></tr>
-          <tr><th>Disk for a new machine</th><td class="us">About 0.5 GB to start</td><td>A full macOS installation</td><td>A full installation; copies are APFS clones</td><td>A full macOS installation</td></tr>
+          <tr><th>Disk for a new machine</th><td class="us">About 0.5 GB to start; instant APFS clones via CLI/MCP</td><td>A full macOS installation</td><td>A full installation; copies are APFS clones</td><td>A full macOS installation</td></tr>
           <tr><th>macOS versions</th><td class="us">Your Mac's, kept up to date with it</td><td>macOS 12 up to your Mac's version</td><td>macOS 12 and later</td><td>macOS 12 and later</td></tr>
           <tr><th>Other systems</th><td class="us">macOS only</td><td>Windows, Linux and more</td><td>Some Arm Linux</td><td>Windows, Linux</td></tr>
           <tr><th>USB devices</th><td class="us">Not yet</td><td>macOS 27 guests on macOS 27</td><td>macOS 27 guests on macOS 27</td><td>Yes, except iPhone and audio</td></tr>
+          <tr><th>Automation &amp; MCP</th><td class="us">Built-in CLI (sandboxsim), stdio MCP server, background screen/input control and local VNC</td><td>utmctl CLI</td><td>vbctl CLI</td><td>prlctl CLI (Pro edition)</td></tr>
         </tbody>
       </table>
     </div>
@@ -143,6 +148,10 @@
     <details>
       <summary>Can a machine see my files?</summary>
       <p>No, unless you share a folder with it in its settings. A shared folder can be read-only. Extended attributes (including com.apple.quarantine) are passed through, so you can test Gatekeeper and notarization prompts on builds dropped into a shared folder; if the folder is read-only, copy the app or DMG onto the machine's desktop first.</p>
+    </details>
+    <details>
+      <summary>Can I automate SandboxSim from scripts, CI or AI agents?</summary>
+      <p>Yes. Choose SandboxSim › Install CLI &amp; MCP Tool… in the app to install the sandboxsim command-line tool or copy the stdio MCP server configuration. Scripts and AI agents can create or APFS-clone VMs, wait until ready, run commands (exec), copy files (cp), take screenshots, and send mouse or keyboard input in the background, with optional isolated networking (offline, clipboard and Touch ID passthrough off by default) and host folder restrictions (--no-host-fs / --allowed-host-dir). Up to 2 VMs can run at the same time per Apple's macOS license; stopped VMs on disk have no cap.</p>
     </details>
     <details>
       <summary>Can I sign in to iCloud in a machine?</summary>
