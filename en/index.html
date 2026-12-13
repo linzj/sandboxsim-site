@@ -45,11 +45,11 @@
     <p class="sub">A real macOS, isolated from your Mac, without installing one from scratch.</p>
     <div class="grid">
       <div class="card"><h3>No download</h3><p>SandboxSim uses the macOS on this Mac. The first time, it makes a template in about a minute; every new machine starts from it.</p></div>
-      <div class="card"><h3>Small on disk</h3><p>System files are shared read-only with your Mac, so a new machine starts at about 0.5 GB and keeps only your changes.</p></div>
+      <div class="card"><h3>Small on disk</h3><p>System files and assets are shared via copy-on-write with your Mac, so a new machine starts at about 0.5 GB and keeps only your changes.</p></div>
+      <div class="card"><h3>Cloning, checkpoints &amp; branches</h3><p>Fork any VM in seconds right from the GUI with APFS copy-on-write, save lightweight checkpoints to roll back after failed tests, or lock a configured VM as a read-only baseline inside a collapsible branch tree.</p></div>
       <div class="card"><h3>Follows your updates</h3><p>When your Mac updates macOS, SandboxSim backs up each machine's disk before adapting it to the new version, leaving your data alone. You can roll back in settings.</p></div>
       <div class="card"><h3>Shared folders</h3><p>Give a machine folders from your Mac, read-write or read-only. Changes show up at once, and extended attributes such as com.apple.quarantine carry over.</p></div>
-      <div class="card"><h3>Clipboard and Touch ID</h3><p>The clipboard syncs both ways. When the machine asks for an administrator, approve with your Mac's Touch ID.</p></div>
-      <div class="card"><h3>Ready to use</h3><p>Networking, accelerated graphics, keyboard and mouse, and input methods work out of the box. Set the CPU count, memory and resolution.</p></div>
+      <div class="card"><h3>Ready to use &amp; Touch ID</h3><p>Networking, accelerated graphics, input methods, and two-way clipboard work out of the box, with Mac Touch ID for administrator prompts and customizable CPU, memory and display.</p></div>
       <div class="card"><h3>CLI and MCP</h3><p>Use the sandboxsim CLI or built-in stdio MCP server to create, APFS-clone, start, stop and delete machines, run commands inside them (exec), and copy files (cp), with --json output for scripts and AI agents.</p></div>
       <div class="card"><h3>Computer use and local VNC</h3><p>Capture a machine's screen (screenshot) and send mouse or keyboard input (click, drag, scroll, key, type) in the background without touching your host display or cursor, or enable a localhost-only VNC bridge with password authentication.</p></div>
       <div class="card"><h3>Isolated mode for agents</h3><p>Run a machine in host-only (isolated) network mode so it stays offline with clipboard and Touch ID passthrough off by default while keeping host-side control, and restrict MCP file access with --no-host-fs or --allowed-host-dir.</p></div>
@@ -61,6 +61,7 @@
   <div class="wrap narrow">
     <h2>What it is for</h2>
     <ul class="list">
+      <li><strong>Set up once, branch forever:</strong> configure your tools once, lock the VM as a read-only baseline or save checkpoints, and fork disposable branches in seconds without repeating Setup Assistant.</li>
       <li><strong>Trying software you do not trust</strong> without touching your Mac's files and settings.</li>
       <li><strong>Testing on a fresh system:</strong> installers, Gatekeeper and notarization prompts, first launch, and permissions, without your dev Mac's cached approvals.</li>
       <li><strong>Automated testing and AI coding agents:</strong> drive clean or APFS-cloned VMs from CI scripts, IDEs or MCP agents with isolated networking and background screen and input control.</li>
@@ -97,7 +98,7 @@
           <tr><th>Price</th><td class="us">US$14 launch price, one-time</td><td>Free, open source ($9.99 on the Mac App Store)</td><td>Free, open source</td><td>$99.99 a year, or $219.99 one-time (Standard)</td></tr>
           <tr><th>Download</th><td class="us">None: it uses the macOS on your Mac</td><td>A macOS restore image, 19–27 GB</td><td>A macOS restore image, 19–27 GB</td><td>A macOS restore image, 19–27 GB</td></tr>
           <tr><th>Setup</th><td class="us">A template in about a minute, once; then Setup Assistant in about 20 seconds per machine</td><td>A full macOS installation</td><td>A full macOS installation</td><td>A full macOS installation</td></tr>
-          <tr><th>Disk for a new machine</th><td class="us">About 0.5 GB to start; instant APFS clones via CLI/MCP</td><td>A full macOS installation</td><td>A full installation; copies are APFS clones</td><td>A full macOS installation</td></tr>
+          <tr><th>Disk for a new machine</th><td class="us">About 0.5 GB to start; instant APFS cloning, checkpoints and branch tree in GUI &amp; CLI</td><td>A full macOS installation</td><td>A full installation; copies are APFS clones</td><td>A full macOS installation</td></tr>
           <tr><th>macOS versions</th><td class="us">Your Mac's, kept up to date with it</td><td>macOS 12 up to your Mac's version</td><td>macOS 12 and later</td><td>macOS 12 and later</td></tr>
           <tr><th>Other systems</th><td class="us">macOS only</td><td>Windows, Linux and more</td><td>Some Arm Linux</td><td>Windows, Linux</td></tr>
           <tr><th>USB devices</th><td class="us">Not yet</td><td>macOS 27 guests on macOS 27</td><td>macOS 27 guests on macOS 27</td><td>Yes, except iPhone and audio</td></tr>
@@ -138,8 +139,8 @@
       <p>After you pay, the order page and the confirmation email show your license key. In SandboxSim, choose SandboxSim › License…, paste the key and click Activate. Activation needs the internet; after that the app checks once a day and works offline for up to 7 days. A license activates on 2 Macs of your own; to move it, click Deactivate This Mac… on the old one.</p>
     </details>
     <details>
-      <summary>Do machines stay saved between sessions?</summary>
-      <p>Yes. Each machine stays saved in ~/Library/Application Support/SandboxSim with all of its apps, files and settings until you delete it. Making a new one is fast and small (about 0.5 GB), so you can keep one around as long as you want or delete it when you are done.</p>
+      <summary>Do machines stay saved? Can I snapshot and clone them?</summary>
+      <p>Yes. Each machine stays saved in ~/Library/Application Support/SandboxSim with all of its apps, files and settings until you delete it. Right in the GUI, you can save lightweight APFS checkpoints (using almost no extra disk space), restore to any checkpoint in one click, fork a new branch from any checkpoint, or lock a configured VM as a read-only baseline.</p>
     </details>
     <details>
       <summary>Does it change my Mac?</summary>
