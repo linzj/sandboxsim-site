@@ -7,6 +7,26 @@
     <language>zh-cn</language>
     <!-- items, newest first -->
     <item>
+      <title>0.23</title>
+      <pubDate>Sun, 13 Dec 2026 01:44:35 +0000</pubDate>
+      <sparkle:version>23</sparkle:version>
+      <sparkle:shortVersionString>0.23</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h3>SandboxSim 0.23</h3>
+<ul>
+<li>新增界面内一键克隆与分支树管理：在侧边栏右键菜单、工具栏、详情页或「新建虚拟机」向导中，均可基于已有虚拟机或任意历史检查点使用 APFS 写时复制秒级分叉出独立虚拟机（几乎不占额外空间），侧边栏以可折叠分支树直观展示父子关系，删除父机不影响独立子分支。</li>
+<li>新增轻量检查点（快照）与原子回滚：在虚拟机详情页可随时保存当前虚拟机状态为不可变检查点，测试出错可一键原子恢复原状（含崩溃恢复保护），或从任意历史检查点直接创建新分支（源机运行中也可从已保存检查点分叉）。</li>
+<li>新增「锁定为基线母盘」保护：配好常用开发或测试环境后可一键锁定防误启动修改（App 与命令行双端拦截），主按钮自动切换为「新建分支并启动」，避免每次重走设置助理与重装工具。</li>
+</ul>
+<h3>SandboxSim 0.23 (English)</h3>
+<ul>
+<li>Added native GUI cloning and branch tree management: fork an independent VM in seconds using APFS copy-on-write (with near-zero extra disk space) from the sidebar context menu, toolbar, detail view, or New Machine wizard—from either a stopped VM or any saved checkpoint. The sidebar displays a collapsible parent-child branch tree, and deleting a parent never breaks independent child branches.</li>
+<li>Added lightweight APFS checkpoints (snapshots) and atomic restore: save the current VM state from the detail view, roll back atomically (with crash recovery) whenever a test goes wrong, or fork a new branch from any historical checkpoint—even while the source VM is running.</li>
+<li>Added “Lock as Baseline” protection: lock a configured golden VM against accidental direct starts (enforced in both the GUI and CLI) and turn its primary action into a one-click “New Branch” workflow so you never repeat Setup Assistant or reinstall your toolchain.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/linzj/sandboxsim-site/releases/download/v0.23/SandboxSim.dmg" sparkle:edSignature="Vzr+ki7C23RK2whFcjP07Ql8VNf1ZWKFIAIrK9BLAaBakYD/f9hbfHa8SPqWqu2puZkmrF063IteT0cNAAJKDw==" length="9697630" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>0.22</title>
       <pubDate>Sat, 12 Dec 2026 09:53:43 +0000</pubDate>
       <sparkle:version>22</sparkle:version>
