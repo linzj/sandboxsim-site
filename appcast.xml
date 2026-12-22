@@ -7,6 +7,36 @@
     <language>zh-cn</language>
     <!-- items, newest first -->
     <item>
+      <title>0.25</title>
+      <pubDate>Tue, 22 Dec 2026 03:01:20 +0000</pubDate>
+      <sparkle:version>25</sparkle:version>
+      <sparkle:shortVersionString>0.25</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h3>SandboxSim 0.25</h3>
+<ul>
+<li>修复在虚拟机里打开下载的 dmg、安装包或 App 时提示“已损坏”的问题。Chrome 等第三方 App 现在可以正常安装。</li>
+<li>修复在虚拟机里安装 Xcode 组件失败的问题。</li>
+<li>虚拟机里现在可以使用 <code>sudo</code>。</li>
+<li>⌘ 空格等系统快捷键现在会发给虚拟机，而不是这台 Mac。可以在“显示”菜单里关闭。</li>
+<li>修复在 macOS 27.3 上首次登录后，聚焦搜索有时无法输入的问题。</li>
+<li>修复虚拟机里部分系统文件的归属不正确、普通用户也能改动的问题。</li>
+</ul>
+<p>已有的虚拟机会在下次启动时自动更新一次，账户和文件不受影响。</p>
+<p>已知限制：虚拟机里不能登录 Apple 账户，因此无法使用 App Store。</p>
+<h3>SandboxSim 0.25 (English)</h3>
+<ul>
+<li>Fixed downloaded disk images, installer packages, and apps being reported as “damaged” in virtual machines. Third-party apps such as Chrome now install normally.</li>
+<li>Fixed Xcode components failing to install in virtual machines.</li>
+<li><code>sudo</code> is now available in virtual machines.</li>
+<li>System shortcuts such as Command-Space now go to the virtual machine instead of this Mac. You can turn this off in the View menu.</li>
+<li>Fixed Spotlight sometimes not accepting typing after the first login on macOS 27.3.</li>
+<li>Fixed the ownership of some system files inside virtual machines, which let any user of the machine change them.</li>
+</ul>
+<p>Existing virtual machines update themselves once, the next time they start. Accounts and files are kept.</p>
+<p>Known limitation: virtual machines cannot sign in to an Apple Account, so the App Store is not available in them.</p>]]></description>
+      <enclosure url="https://github.com/linzj/sandboxsim-site/releases/download/v0.25/SandboxSim.dmg" sparkle:edSignature="fwxhLZF7dx9BAm1Gqr0QiE8EObpTSqdrnVHAD0ZiIUW0FgPpOlVrB0hD5SPRaBJqiVQflc6ZB9YU0Wv2gl62Dw==" length="10247776" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>0.24</title>
       <pubDate>Wed, 16 Dec 2026 02:34:47 +0000</pubDate>
       <sparkle:version>24</sparkle:version>
