@@ -7,6 +7,28 @@
     <language>zh-cn</language>
     <!-- items, newest first -->
     <item>
+      <title>0.26</title>
+      <pubDate>Wed, 23 Dec 2026 03:52:51 +0000</pubDate>
+      <sparkle:version>26</sparkle:version>
+      <sparkle:shortVersionString>0.26</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h3>SandboxSim 0.26</h3>
+<ul>
+<li>修复虚拟机里的 App 申请权限时不弹出提示的问题。录屏、控制其他 App 等权限现在会像在 Mac 上一样询问，不必再到“隐私与安全性”里手动添加。</li>
+<li>支持为 macOS 26.7.x 自动获取启动虚拟机所需的文件。</li>
+</ul>
+<p>更新后，虚拟机下次启动时生效，账户和文件不受影响。</p>
+<p>已知限制：虚拟机里不能登录 Apple 账户，因此无法使用 App Store。</p>
+<h3>SandboxSim 0.26 (English)</h3>
+<ul>
+<li>Fixed apps in virtual machines being refused permissions without a prompt. Screen recording, controlling other apps, and similar permissions are now asked for as on any Mac, so you no longer have to add apps by hand in Privacy &amp; Security.</li>
+<li>The files a virtual machine needs to start can now be fetched for macOS 26.7.x.</li>
+</ul>
+<p>After updating, this takes effect the next time a virtual machine starts. Accounts and files are kept.</p>
+<p>Known limitation: virtual machines cannot sign in to an Apple Account, so the App Store is not available in them.</p>]]></description>
+      <enclosure url="https://github.com/linzj/sandboxsim-site/releases/download/v0.26/SandboxSim.dmg" sparkle:edSignature="+Kb/X+pnTkE1gEo1l858QKj+saK0xxK066k9zG6agT52DVWDgxZXvtsNyDlr+ac0IbWvOwHGTMQduqgzJKJYBw==" length="10274717" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>0.25</title>
       <pubDate>Tue, 22 Dec 2026 03:01:20 +0000</pubDate>
       <sparkle:version>25</sparkle:version>
