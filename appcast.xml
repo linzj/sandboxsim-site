@@ -7,6 +7,26 @@
     <language>zh-cn</language>
     <!-- items, newest first -->
     <item>
+      <title>0.27</title>
+      <pubDate>Thu, 24 Dec 2026 00:05:02 +0000</pubDate>
+      <sparkle:version>27</sparkle:version>
+      <sparkle:shortVersionString>0.27</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h3>SandboxSim 0.27</h3>
+<ul>
+<li>修复在个别 macOS 版本上误报“暂时不受支持”、虚拟机无法启动的问题。</li>
+</ul>
+<p>现有的虚拟机不受影响，账户和文件保持不变。</p>
+<p>已知限制：虚拟机里不能登录 Apple 账户，因此无法使用 App Store。</p>
+<h3>SandboxSim 0.27 (English)</h3>
+<ul>
+<li>Fixed some builds of macOS being reported as “not supported yet”, which kept virtual machines from starting.</li>
+</ul>
+<p>Existing virtual machines are not affected; accounts and files stay as they are.</p>
+<p>Known limit: virtual machines can't sign in to an Apple Account, so the App Store is not available in them.</p>]]></description>
+      <enclosure url="https://github.com/linzj/sandboxsim-site/releases/download/v0.27/SandboxSim.dmg" sparkle:edSignature="6i4jM+XHbHJ2T3cEDZEVow9og0dqh98qRY4PiRNWNyzSLMmxPAL7fVsxom3exEYBy662LNOXrOHUnLvntCmXAQ==" length="10276972" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>0.26</title>
       <pubDate>Wed, 23 Dec 2026 03:52:51 +0000</pubDate>
       <sparkle:version>26</sparkle:version>
